@@ -32,7 +32,11 @@ interface ContextProfile {
 const aiResponseCache = new Map<string, AICacheEntry>();
 export const AI_FAQ_CACHE_TTL_MS = 60 * 60 * 1000;
 
-function formatContextDescription(context?: Record<string, unknown>): { loc: string; prof: string; page: string } {
+function formatContextDescription(context?: Record<string, unknown>): {
+  loc: string;
+  prof: string;
+  page: string;
+} {
   const city = context?.city as ContextCity | undefined;
   const profile = context?.profile as ContextProfile | undefined;
   const page = (context?.activePage as string) || 'home';
@@ -86,10 +90,7 @@ function resolveApiKey(): string | undefined {
   return (envKey !== undefined ? envKey.trim() : serverConfig.GEMINI_API_KEY) || undefined;
 }
 
-function checkFaqCache(
-  key: string,
-  canCache: boolean
-): { reply: string; model: string } | null {
+function checkFaqCache(key: string, canCache: boolean): { reply: string; model: string } | null {
   if (!canCache) return null;
   const cached = aiResponseCache.get(key);
   if (cached && Date.now() - cached.timestamp < AI_FAQ_CACHE_TTL_MS) {
@@ -144,7 +145,12 @@ export async function handleChatRequest(req: IncomingMessage, res: ServerRespons
   const rawBody = await parseBody(req);
   const parsed = ChatRequestSchema.safeParse(rawBody);
   if (!parsed.success) {
-    sendError(res, 400, 'INVALID_INPUT', parsed.error.issues[0]?.message || 'Invalid chat request structure.');
+    sendError(
+      res,
+      400,
+      'INVALID_INPUT',
+      parsed.error.issues[0]?.message || 'Invalid chat request structure.'
+    );
     return;
   }
 
@@ -154,7 +160,8 @@ export async function handleChatRequest(req: IncomingMessage, res: ServerRespons
   if (!apiKey) {
     sendJson(res, 200, {
       status: 'notice',
-      reply: 'Please add `GEMINI_API_KEY=your_key` to your `.env` file to enable live Gemini AI answers.',
+      reply:
+        'Please add `GEMINI_API_KEY=your_key` to your `.env` file to enable live Gemini AI answers.',
       isFallback: true,
     });
     return;
@@ -162,7 +169,12 @@ export async function handleChatRequest(req: IncomingMessage, res: ServerRespons
 
   const modelInfo = await getActiveGeminiModel(apiKey);
   if (modelInfo.error) {
-    sendError(res, 400, 'UPSTREAM_GEMINI_ERROR', `Google Gemini setup required: ${modelInfo.error}`);
+    sendError(
+      res,
+      400,
+      'UPSTREAM_GEMINI_ERROR',
+      `Google Gemini setup required: ${modelInfo.error}`
+    );
     return;
   }
 

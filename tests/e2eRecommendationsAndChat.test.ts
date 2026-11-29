@@ -1,9 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  loadSavedProfile,
-  PROFILE_STORAGE_KEY,
-} from '../src/context/profileStorage.ts';
+import { loadSavedProfile, PROFILE_STORAGE_KEY } from '../src/context/profileStorage.ts';
 import { generateHomeRecommendations as generatePersonalizedRecommendations } from '../src/services/recommendations/homeRecommendations.ts';
 import {
   saveIndoorChecklistState,
@@ -73,10 +70,7 @@ test('Journey D: Personalized Recommendations update immediately when user updat
   assert.ok(
     titles2.some(
       (t) =>
-        t.includes('n95') ||
-        t.includes('smoke') ||
-        t.includes('cooking') ||
-        t.includes('respirat')
+        t.includes('n95') || t.includes('smoke') || t.includes('cooking') || t.includes('respirat')
     )
   );
 });

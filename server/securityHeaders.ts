@@ -24,10 +24,7 @@ export const SECURITY_HEADERS: Record<string, string> = {
   'Cross-Origin-Resource-Policy': 'same-origin',
 };
 
-export function isAllowedOrigin(
-  origin?: string,
-  host?: string
-): boolean {
+export function isAllowedOrigin(origin?: string, host?: string): boolean {
   if (!origin) return true; // Direct/same-origin navigation or server-to-server
 
   try {
@@ -39,18 +36,13 @@ export function isAllowedOrigin(
     }
 
     const normalized = `${originUrl.protocol}//${originHost}`.toLowerCase();
-    return serverConfig.ALLOWED_ORIGINS.some(
-      (allowed) => allowed.toLowerCase() === normalized
-    );
+    return serverConfig.ALLOWED_ORIGINS.some((allowed) => allowed.toLowerCase() === normalized);
   } catch {
     return false;
   }
 }
 
-export function applySecurityHeaders(
-  req: IncomingMessage,
-  res: ServerResponse
-): boolean {
+export function applySecurityHeaders(req: IncomingMessage, res: ServerResponse): boolean {
   for (const [header, value] of Object.entries(SECURITY_HEADERS)) {
     res.setHeader(header, value);
   }

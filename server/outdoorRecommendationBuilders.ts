@@ -75,7 +75,9 @@ function buildActiveCommuteRec(isHigh: boolean, aqi: number): BackendRecommendat
     whyItMatters: isHigh
       ? 'Active breathing near diesel transit directly exposes airways to freshly combusted soot.'
       : 'Zero-emission commutes reduce localized street-canyon NO₂ and particulate concentrations.',
-    alternative: isHigh ? 'Ride shared metro or electric transit on high smog mornings.' : undefined,
+    alternative: isHigh
+      ? 'Ride shared metro or electric transit on high smog mornings.'
+      : undefined,
     effort: isHigh ? 'Medium' : 'Low',
     priority: isHigh ? 'High' : 'Medium',
     relevantProfileFactors: isHigh

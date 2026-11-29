@@ -42,7 +42,10 @@ export const LocationSelectorCard: React.FC<LocationSelectorCardProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-end">
         {/* Country Selector */}
         <div className="sm:col-span-4">
-          <label htmlFor="onboarding-country" className="block text-[12px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+          <label
+            htmlFor="onboarding-country"
+            className="block text-[12px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+          >
             Country
           </label>
           <select
@@ -61,7 +64,10 @@ export const LocationSelectorCard: React.FC<LocationSelectorCardProps> = ({
 
         {/* City or PIN input */}
         <div className="sm:col-span-5">
-          <label htmlFor="onboarding-city" className="block text-[12px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+          <label
+            htmlFor="onboarding-city"
+            className="block text-[12px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+          >
             City or PIN code
           </label>
           <input

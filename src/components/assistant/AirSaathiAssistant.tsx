@@ -5,9 +5,7 @@ import { loadChatHistory, saveChatHistory, clearChatHistory } from '../../servic
 import { requestAssistantReply } from '../../services/chatService';
 import { FloatingBotLauncher } from './FloatingBotLauncher';
 
-const ChatWindow = lazy(() =>
-  import('./ChatWindow').then((m) => ({ default: m.ChatWindow }))
-);
+const ChatWindow = lazy(() => import('./ChatWindow').then((m) => ({ default: m.ChatWindow })));
 
 export const AirSaathiAssistant: React.FC = () => {
   const { activePage, currentCity, userProfile } = useApp();

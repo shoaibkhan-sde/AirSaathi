@@ -121,7 +121,10 @@ export const RoutineCard: React.FC<RoutineCardProps> = ({
           }`}
           title={routine.saved ? 'Saved' : 'Save to My Plan'}
         >
-          <Bookmark aria-hidden="true" className={`w-4 h-4 ${routine.saved ? 'fill-current text-brand-teal' : ''}`} />
+          <Bookmark
+            aria-hidden="true"
+            className={`w-4 h-4 ${routine.saved ? 'fill-current text-brand-teal' : ''}`}
+          />
         </button>
       </div>
     </div>

@@ -70,7 +70,10 @@ test('Integration Flow 1: Onboarding inputs -> Profile storage -> Personalized H
       t.includes('respiratory') ||
       t.includes('mask')
   );
-  assert.ok(hasVulnerableProtection, 'Severe AQI + vulnerable members must yield high-priority advisory');
+  assert.ok(
+    hasVulnerableProtection,
+    'Severe AQI + vulnerable members must yield high-priority advisory'
+  );
 });
 
 test('Integration Flow 2: User profile -> Smart Tips recommendation engine -> Displayed routines', () => {

@@ -8,12 +8,14 @@ const ServerConfigSchema = z.object({
   OPEN_METEO_API_BASE_URL: z.string().url().default('https://air-quality-api.open-meteo.com'),
   NOMINATIM_USER_AGENT: z.string().min(1).default('AirSaathi-Web/1.0'),
   REDIS_URL: z.string().url().optional(),
-  ALLOWED_ORIGINS: z.array(z.string()).default([
-    'http://localhost:5173',
-    'http://127.0.0.1:5173',
-    'http://localhost:3001',
-    'http://127.0.0.1:3001',
-  ]),
+  ALLOWED_ORIGINS: z
+    .array(z.string())
+    .default([
+      'http://localhost:5173',
+      'http://127.0.0.1:5173',
+      'http://localhost:3001',
+      'http://127.0.0.1:3001',
+    ]),
   RATE_LIMIT_SALT: z.string().default('airsaathi-secure-salt-2025'),
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
 });
@@ -29,7 +31,10 @@ function parseAllowedOrigins(raw?: string): string[] {
       'http://127.0.0.1:3001',
     ];
   }
-  return raw.split(',').map((o) => o.trim()).filter(Boolean);
+  return raw
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
 }
 
 function loadServerConfig(): ServerConfig {

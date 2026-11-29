@@ -42,7 +42,11 @@ export const LifestyleAdditionalDetails: React.FC<LifestyleAdditionalDetailsProp
             <Sparkles className="w-3.5 h-3.5 text-teal-600 shrink-0" />
             <span>Do you use an air purifier?</span>
           </div>
-          <div role="radiogroup" aria-label="Do you use an air purifier?" className="grid grid-cols-2 gap-2">
+          <div
+            role="radiogroup"
+            aria-label="Do you use an air purifier?"
+            className="grid grid-cols-2 gap-2"
+          >
             <button
               type="button"
               role="radio"
@@ -104,7 +108,11 @@ export const LifestyleAdditionalDetails: React.FC<LifestyleAdditionalDetailsProp
             <Ban className="w-3.5 h-3.5 text-rose-500 shrink-0" />
             <span>Indoor smoking or vaping?</span>
           </div>
-          <div role="radiogroup" aria-label="Indoor smoking or vaping?" className="grid grid-cols-2 gap-2">
+          <div
+            role="radiogroup"
+            aria-label="Indoor smoking or vaping?"
+            className="grid grid-cols-2 gap-2"
+          >
             {(['Yes', 'No'] as const).map((opt) => (
               <button
                 key={opt}

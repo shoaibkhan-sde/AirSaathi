@@ -57,7 +57,10 @@ export async function requestAssistantReply(
       headers: {
         'Content-Type': 'application/json',
       },
-      signal: typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(15000) : undefined,
+      signal:
+        typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal
+          ? AbortSignal.timeout(15000)
+          : undefined,
       body: JSON.stringify(payload),
     });
 

@@ -26,9 +26,15 @@ if (serverConfig.REDIS_URL) {
       lazyConnect: true,
       enableOfflineQueue: false,
     });
-    redisClient.on('connect', () => { isRedisAvailable = true; });
-    redisClient.on('error', () => { isRedisAvailable = false; });
-    redisClient.connect().catch(() => { isRedisAvailable = false; });
+    redisClient.on('connect', () => {
+      isRedisAvailable = true;
+    });
+    redisClient.on('error', () => {
+      isRedisAvailable = false;
+    });
+    redisClient.connect().catch(() => {
+      isRedisAvailable = false;
+    });
   } catch {
     isRedisAvailable = false;
   }

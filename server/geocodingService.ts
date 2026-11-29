@@ -41,10 +41,14 @@ export function roundCoordinate(val: number): number {
 
 export function isValidCoordinate(lat?: unknown, lon?: unknown): lat is number {
   return (
-    typeof lat === 'number' && typeof lon === 'number' &&
-    Number.isFinite(lat) && Number.isFinite(lon) &&
-    lat >= MIN_LATITUDE && lat <= MAX_LATITUDE &&
-    lon >= MIN_LONGITUDE && lon <= MAX_LONGITUDE
+    typeof lat === 'number' &&
+    typeof lon === 'number' &&
+    Number.isFinite(lat) &&
+    Number.isFinite(lon) &&
+    lat >= MIN_LATITUDE &&
+    lat <= MAX_LATITUDE &&
+    lon >= MIN_LONGITUDE &&
+    lon <= MAX_LONGITUDE
   );
 }
 
@@ -115,10 +119,7 @@ async function resolveForwardQuery(query: string, countryCode?: string): Promise
   };
 }
 
-function formatReverseDisplayName(
-  settlement: string,
-  rev?: ReverseGeocodeResult | null
-): string {
+function formatReverseDisplayName(settlement: string, rev?: ReverseGeocodeResult | null): string {
   if (settlement === 'Current Location') {
     return rev?.district ? `Current Location (${rev.district})` : 'Current Location';
   }
@@ -179,9 +180,9 @@ export async function resolveLocation(req: LocationResolveRequest): Promise<Reso
   const query = req.query?.trim();
   const isExplicit = Boolean(
     query &&
-      query !== 'Your location' &&
-      !query.toLowerCase().includes('device location') &&
-      !query.toLowerCase().includes('current location')
+    query !== 'Your location' &&
+    !query.toLowerCase().includes('device location') &&
+    !query.toLowerCase().includes('current location')
   );
 
   if (isExplicit && query) return resolveForwardQuery(query, req.countryCode);

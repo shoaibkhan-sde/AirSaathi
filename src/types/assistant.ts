@@ -1,5 +1,4 @@
-export type NavPage =
-  'home' | 'tips' | 'indoor' | 'sustainability' | 'guide' | 'settings';
+export type NavPage = 'home' | 'tips' | 'indoor' | 'sustainability' | 'guide' | 'settings';
 
 export type UIStateMode = 'normal' | 'loading' | 'empty' | 'error' | 'success' | 'disabled';
 

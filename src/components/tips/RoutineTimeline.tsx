@@ -32,7 +32,11 @@ export const RoutineTimeline: React.FC<RoutineTimelineProps> = ({ routines: prop
         </div>
 
         {/* Time of Day filter */}
-        <div role="tablist" aria-label="Filter routines by time of day" className="flex items-center gap-1 text-xs self-start sm:self-auto">
+        <div
+          role="tablist"
+          aria-label="Filter routines by time of day"
+          className="flex items-center gap-1 text-xs self-start sm:self-auto"
+        >
           {(['all', 'morning', 'afternoon', 'evening'] as const).map((time) => (
             <button
               key={time}

@@ -38,7 +38,11 @@ test('Responsive & Cross-Device: Viewport breakpoint rules and overflow preventi
   // Tailwind breakpoint thresholds: md = 768px, lg = 1024px
   for (const vp of viewports) {
     const isMobileNavExpected = vp.width < 768;
-    assert.equal(isMobileNavExpected, vp.isMobile, `Viewport ${vp.name} (${vp.width}px) must match mobile breakpoint behavior`);
+    assert.equal(
+      isMobileNavExpected,
+      vp.isMobile,
+      `Viewport ${vp.name} (${vp.width}px) must match mobile breakpoint behavior`
+    );
   }
 
   // Verify App.tsx has overflow-x-hidden on root containers
@@ -99,5 +103,8 @@ test('Accessibility: Buttons without visible text possess explicit aria-labels',
   }
 
   // Verified that icon buttons (close, launcher, menus) have aria-labels
-  assert.ok(totalAriaLabelButtons >= 5, `Expected at least 5 accessible aria-label buttons, found ${totalAriaLabelButtons}`);
+  assert.ok(
+    totalAriaLabelButtons >= 5,
+    `Expected at least 5 accessible aria-label buttons, found ${totalAriaLabelButtons}`
+  );
 });

@@ -167,9 +167,7 @@ async function resolveCoordsWithBackend(
   };
 }
 
-export async function detectDeviceLocation(
-  currentCountry?: string
-): Promise<DeviceLocationResult> {
+export async function detectDeviceLocation(currentCountry?: string): Promise<DeviceLocationResult> {
   return new Promise((resolve, reject) => {
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
       reject(new Error('Geolocation is not supported by your current browser.'));

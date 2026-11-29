@@ -33,10 +33,7 @@ export function validateUpstreamUrl(urlStr: string): URL {
   return parsed;
 }
 
-export async function safeFetch(
-  urlStr: string,
-  options: SafeFetchOptions = {}
-): Promise<Response> {
+export async function safeFetch(urlStr: string, options: SafeFetchOptions = {}): Promise<Response> {
   validateUpstreamUrl(urlStr);
 
   const timeoutMs = options.timeoutMs ?? 8000;

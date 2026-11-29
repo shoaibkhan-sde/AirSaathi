@@ -102,11 +102,7 @@ test('Onboarding Unit: Health consideration toggle handles Other custom text cor
   let health: string[] = ['Asthma / Respiratory'];
   let otherText = 'Pollen allergy';
 
-  const toggleHealth = (
-    current: string[],
-    option: string,
-    onClearOther: () => void
-  ): string[] => {
+  const toggleHealth = (current: string[], option: string, onClearOther: () => void): string[] => {
     if (current.includes(option)) {
       if (option === 'Other') onClearOther();
       return current.filter((h) => h !== option);

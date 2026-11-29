@@ -5,10 +5,7 @@ interface ServerlessIncomingMessage extends IncomingMessage {
   query?: Record<string, string | string[] | undefined>;
 }
 
-export default async function handler(
-  req: IncomingMessage,
-  res: ServerResponse
-): Promise<void> {
+export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
   const reqWithQuery = req as ServerlessIncomingMessage;
 
   let url = req.url || '';

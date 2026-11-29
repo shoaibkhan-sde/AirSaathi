@@ -85,7 +85,9 @@ export interface BuildProfileArgs {
 
 export function buildOnboardingProfile(args: BuildProfileArgs): UserProfile {
   const isManualOrPin =
-    Boolean(args.cityOrPin.trim()) || args.locationSource === 'manual' || args.locationSource === 'pin';
+    Boolean(args.cityOrPin.trim()) ||
+    args.locationSource === 'manual' ||
+    args.locationSource === 'pin';
   const finalCity = args.cityOrPin.trim() || 'Your location';
   const finalSource = args.cityOrPin.trim()
     ? /^\d+$/.test(args.cityOrPin.trim())

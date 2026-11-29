@@ -1,14 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Home,
-  Lightbulb,
-  Wind,
-  Leaf,
-  Bot,
-  Settings,
-  MoreHorizontal,
-  X,
-} from 'lucide-react';
+import { Home, Lightbulb, Wind, Leaf, Bot, Settings, MoreHorizontal, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { NavPage } from '../../types';
 

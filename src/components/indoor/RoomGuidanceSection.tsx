@@ -71,7 +71,11 @@ export const RoomGuidanceSection: React.FC<RoomGuidanceSectionProps> = ({
           </p>
         </div>
 
-        <div role="tablist" aria-label="Room categories" className="flex items-center gap-1.5 p-1 bg-brand-bg dark:bg-slate-800/60 rounded-btn border border-brand-border dark:border-slate-700 overflow-x-auto">
+        <div
+          role="tablist"
+          aria-label="Room categories"
+          className="flex items-center gap-1.5 p-1 bg-brand-bg dark:bg-slate-800/60 rounded-btn border border-brand-border dark:border-slate-700 overflow-x-auto"
+        >
           {rooms.map((room) => {
             const Icon = getRoomIcon(room.id);
             const isSelected = room.id === (selectedRoom?.id || selectedRoomId);
@@ -130,7 +134,9 @@ export const RoomGuidanceSection: React.FC<RoomGuidanceSectionProps> = ({
                         : 'border-slate-300 dark:border-slate-600'
                     }`}
                   >
-                    {act.completed && <Check aria-hidden="true" className="w-3.5 h-3.5 stroke-[3]" />}
+                    {act.completed && (
+                      <Check aria-hidden="true" className="w-3.5 h-3.5 stroke-[3]" />
+                    )}
                   </div>
 
                   <div>

@@ -39,8 +39,13 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({ message })
           if (trimmed.startsWith('* ') || trimmed.startsWith('- ') || trimmed.startsWith('• ')) {
             const clean = trimmed.replace(/^[*•-]\s*/, '');
             return (
-              <div key={idx} className="flex items-start gap-1.5 pl-1 text-[12.5px] leading-relaxed">
-                <span className="text-[#087C73] dark:text-emerald-400 font-bold shrink-0 mt-0.5">•</span>
+              <div
+                key={idx}
+                className="flex items-start gap-1.5 pl-1 text-[12.5px] leading-relaxed"
+              >
+                <span className="text-[#087C73] dark:text-emerald-400 font-bold shrink-0 mt-0.5">
+                  •
+                </span>
                 <span>{renderInlineText(clean)}</span>
               </div>
             );
@@ -73,7 +78,13 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({ message })
     <div className="flex items-start gap-2 animate-fade-in">
       {/* Bot Avatar Icon */}
       <div className="w-7 h-7 rounded-full bg-emerald-100 dark:bg-emerald-950/70 border border-emerald-200/80 dark:border-emerald-800/60 text-[#087C73] dark:text-emerald-300 flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          className="w-3.5 h-3.5"
+        >
           <rect width="16" height="12" x="4" y="8" rx="2" />
           <path d="M12 8V4H8" />
           <path d="M9 13v2" />

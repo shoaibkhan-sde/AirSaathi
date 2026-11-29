@@ -42,7 +42,10 @@ test('Performance: Code-splitting lazy loads heavy tabs and modals in App.tsx', 
   assert.ok(appCode.includes('Suspense'), 'App.tsx must wrap lazy components in Suspense');
   assert.ok(appCode.includes('SmartTipsView'), 'SmartTipsView should be dynamically imported');
   assert.ok(appCode.includes('IndoorAirView'), 'IndoorAirView should be dynamically imported');
-  assert.ok(appCode.includes('SustainabilityView'), 'SustainabilityView should be dynamically imported');
+  assert.ok(
+    appCode.includes('SustainabilityView'),
+    'SustainabilityView should be dynamically imported'
+  );
 });
 
 test('Performance: ChatWindow is dynamically loaded on demand in AirSaathiAssistant', () => {
@@ -54,10 +57,7 @@ test('Performance: ChatWindow is dynamically loaded on demand in AirSaathiAssist
     assistantCode.includes('lazy('),
     'AirSaathiAssistant must use lazy() for ChatWindow to avoid unneeded bundle load'
   );
-  assert.ok(
-    assistantCode.includes('{isOpen &&'),
-    'ChatWindow should only render when open'
-  );
+  assert.ok(assistantCode.includes('{isOpen &&'), 'ChatWindow should only render when open');
 });
 
 test('Performance: Above-the-fold hero image has fetchPriority=high and decoding=async', () => {
@@ -65,7 +65,10 @@ test('Performance: Above-the-fold hero image has fetchPriority=high and decoding
     path.resolve('src/components/dashboard/AQIHeroCard.tsx'),
     'utf-8'
   );
-  assert.ok(heroCode.includes('fetchPriority="high"'), 'Hero image must set fetchPriority=high for fast LCP');
+  assert.ok(
+    heroCode.includes('fetchPriority="high"'),
+    'Hero image must set fetchPriority=high for fast LCP'
+  );
   assert.ok(heroCode.includes('decoding="async"'), 'Hero image must set decoding=async');
 });
 
@@ -76,7 +79,10 @@ test('Performance: Below-the-fold images have loading=lazy and decoding=async', 
   const tipsCode = fs.readFileSync(path.resolve('src/components/tips/SmartTipsView.tsx'), 'utf-8');
   assert.ok(tipsCode.includes('loading="lazy"'), 'SmartTips image must use loading=lazy');
 
-  const indoorCode = fs.readFileSync(path.resolve('src/components/indoor/IndoorAirView.tsx'), 'utf-8');
+  const indoorCode = fs.readFileSync(
+    path.resolve('src/components/indoor/IndoorAirView.tsx'),
+    'utf-8'
+  );
   assert.ok(indoorCode.includes('loading="lazy"'), 'IndoorAir image must use loading=lazy');
 });
 
@@ -86,8 +92,12 @@ test('Performance: Chat history persists across page reloads via storage service
 
   globalThis.localStorage = {
     getItem: (key: string) => mockStorage[key] || null,
-    setItem: (key: string, value: string) => { mockStorage[key] = value; },
-    removeItem: (key: string) => { delete mockStorage[key]; },
+    setItem: (key: string, value: string) => {
+      mockStorage[key] = value;
+    },
+    removeItem: (key: string) => {
+      delete mockStorage[key];
+    },
     clear: () => {},
     length: 0,
     key: () => null,

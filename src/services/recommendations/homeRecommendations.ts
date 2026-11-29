@@ -13,7 +13,9 @@ export function buildLifestyleCard(
   const commute = profile?.commuteMode;
 
   if (isElevated) {
-    const isOpenAirCommute = /walk|bicycle|bike|motorcycle|scooter|two-wheeler/i.test(commute || '');
+    const isOpenAirCommute = /walk|bicycle|bike|motorcycle|scooter|two-wheeler/i.test(
+      commute || ''
+    );
     if (isOpenAirCommute) {
       return {
         id: 'home-rec-commute-mask',

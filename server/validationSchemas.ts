@@ -67,12 +67,7 @@ export const VentilationTypeEnum = z.enum([
   'exhaust_fans_kitchen_bath',
 ]);
 
-export const IndoorSmokingEnum = z.enum([
-  'none',
-  'smoking_only',
-  'vaping_only',
-  'both',
-]);
+export const IndoorSmokingEnum = z.enum(['none', 'smoking_only', 'vaping_only', 'both']);
 
 export const OnboardingCompleteSchema = z
   .object({

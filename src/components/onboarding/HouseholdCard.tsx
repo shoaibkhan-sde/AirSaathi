@@ -66,7 +66,9 @@ export const HouseholdCard: React.FC<HouseholdCardProps> = ({
                 : 'border-slate-300 dark:border-slate-600'
             }`}
           >
-            {householdMembers.includes('children') && <Check aria-hidden="true" className="w-3 h-3 stroke-[3]" />}
+            {householdMembers.includes('children') && (
+              <Check aria-hidden="true" className="w-3 h-3 stroke-[3]" />
+            )}
           </div>
         </button>
 
@@ -98,7 +100,9 @@ export const HouseholdCard: React.FC<HouseholdCardProps> = ({
                 : 'border-slate-300 dark:border-slate-600'
             }`}
           >
-            {householdMembers.includes('seniors') && <Check aria-hidden="true" className="w-3 h-3 stroke-[3]" />}
+            {householdMembers.includes('seniors') && (
+              <Check aria-hidden="true" className="w-3 h-3 stroke-[3]" />
+            )}
           </div>
         </button>
 
@@ -130,7 +134,9 @@ export const HouseholdCard: React.FC<HouseholdCardProps> = ({
                 : 'border-slate-300 dark:border-slate-600'
             }`}
           >
-            {householdMembers.includes('adults_only') && <Check aria-hidden="true" className="w-3 h-3 stroke-[3]" />}
+            {householdMembers.includes('adults_only') && (
+              <Check aria-hidden="true" className="w-3 h-3 stroke-[3]" />
+            )}
           </div>
         </button>
       </div>

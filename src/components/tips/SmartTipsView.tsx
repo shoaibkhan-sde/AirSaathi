@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Check, ArrowRight, X, ShieldAlert, Sparkles, Lightbulb } from 'lucide-react';
 import { RoutineTimeline } from './RoutineTimeline';
 import { HouseholdProtectionSection } from './HouseholdProtectionSection';
+import { InversionAndCommuteSection } from './InversionAndCommuteSection';
 import { useApp } from '../../context/AppContext';
 import { generateSmartTips } from '../../services/recommendations/smartTipsEngine';
 
@@ -193,6 +194,9 @@ export const SmartTipsView: React.FC = () => {
 
       {/* Household Air Protection Section */}
       <HouseholdProtectionSection cards={tipsResult.protectionCards} />
+
+      {/* Atmospheric Inversion & Dijkstra Clean Transit Planner */}
+      <InversionAndCommuteSection aqi={currentCity.aqi} />
     </div>
   );
 };

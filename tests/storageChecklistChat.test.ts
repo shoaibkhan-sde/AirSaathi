@@ -6,11 +6,7 @@ import {
   resetIndoorChecklistState,
   INDOOR_CHECKLIST_STORAGE_KEY,
 } from '../src/services/recommendations/indoorChecklistStorage.ts';
-import {
-  loadChatHistory,
-  saveChatHistory,
-  clearChatHistory,
-} from '../src/services/chatStorage.ts';
+import { loadChatHistory, saveChatHistory, clearChatHistory } from '../src/services/chatStorage.ts';
 import type { ChatMessage } from '../src/types/index.ts';
 
 function setupMockLocalStorage(initialStore: Record<string, string> = {}) {

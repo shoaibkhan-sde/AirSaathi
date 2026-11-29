@@ -17,7 +17,12 @@ async function handleLocationResolve(req: IncomingMessage, res: ServerResponse):
   const body = await parseBody(req);
   const parsed = LocationResolveSchema.safeParse(body);
   if (!parsed.success) {
-    sendError(res, 400, 'INVALID_INPUT', parsed.error.issues[0]?.message || 'Invalid location request');
+    sendError(
+      res,
+      400,
+      'INVALID_INPUT',
+      parsed.error.issues[0]?.message || 'Invalid location request'
+    );
     return;
   }
   const location = await resolveLocation(parsed.data);
@@ -43,7 +48,12 @@ async function handleOnboardingComplete(req: IncomingMessage, res: ServerRespons
   const body = await parseBody(req);
   const parsed = OnboardingCompleteSchema.safeParse(body);
   if (!parsed.success) {
-    sendError(res, 400, 'INVALID_INPUT', parsed.error.issues[0]?.message || 'Invalid onboarding fields.');
+    sendError(
+      res,
+      400,
+      'INVALID_INPUT',
+      parsed.error.issues[0]?.message || 'Invalid onboarding fields.'
+    );
     return;
   }
 

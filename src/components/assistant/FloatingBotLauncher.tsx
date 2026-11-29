@@ -28,7 +28,15 @@ export const FloatingBotLauncher: React.FC<FloatingBotLauncherProps> = ({ onClic
       >
         {/* Antenna */}
         <circle cx="18" cy="4" r="2.2" fill="#E6FFFA" />
-        <line x1="18" y1="6.2" x2="18" y2="10" stroke="#E6FFFA" strokeWidth="2" strokeLinecap="round" />
+        <line
+          x1="18"
+          y1="6.2"
+          x2="18"
+          y2="10"
+          stroke="#E6FFFA"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
 
         {/* Head Shell */}
         <rect

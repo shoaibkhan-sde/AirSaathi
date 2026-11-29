@@ -46,19 +46,13 @@ test('Accessibility: Screen reader live regions are defined for dynamic status u
   assert.ok(toastSrc.includes('aria-live="polite"'), 'Toast must have polite aria-live region');
   assert.ok(toastSrc.includes('role="region"'), 'ToastContainer must have region role');
 
-  const chatSrc = fs.readFileSync(
-    path.resolve('src/components/assistant/ChatWindow.tsx'),
-    'utf-8'
-  );
+  const chatSrc = fs.readFileSync(path.resolve('src/components/assistant/ChatWindow.tsx'), 'utf-8');
   assert.ok(chatSrc.includes('role="log"'), 'Chat window must use role="log" for message stream');
   assert.ok(chatSrc.includes('aria-live="polite"'), 'Chat window must announce updates politely');
 });
 
 test('Accessibility: Dialogs and drawers support Escape key and focus return', () => {
-  const chatSrc = fs.readFileSync(
-    path.resolve('src/components/assistant/ChatWindow.tsx'),
-    'utf-8'
-  );
+  const chatSrc = fs.readFileSync(path.resolve('src/components/assistant/ChatWindow.tsx'), 'utf-8');
   assert.ok(chatSrc.includes("'Escape'"), 'Chat window must dismiss on Escape key');
   assert.ok(
     chatSrc.includes('floating-bot-launcher'),

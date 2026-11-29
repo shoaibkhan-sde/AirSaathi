@@ -78,7 +78,8 @@ export const AQIHeroCard: React.FC = () => {
       {/* Card Content Overlay */}
       <div className="relative z-10 h-full p-3.5 sm:p-5 md:p-6 flex flex-col justify-between">
         <div className="sr-only">
-          {displayLocationTitle}: Air quality is {category} with an AQI of {aqi}. Fine particulate PM2.5 is {pm25Value}, coarse particulate PM10 is {pm10Value}. Health advice: {adviceText}.
+          {displayLocationTitle}: Air quality is {category} with an AQI of {aqi}. Fine particulate
+          PM2.5 is {pm25Value}, coarse particulate PM10 is {pm10Value}. Health advice: {adviceText}.
         </div>
 
         {/* Top Header: Location + US AQI Standard Label */}
@@ -106,11 +107,20 @@ export const AQIHeroCard: React.FC = () => {
             style={{ backgroundColor: badgeColor }}
           >
             {aqi > 200 ? (
-              <ShieldAlert aria-hidden="true" className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white stroke-[2.5]" />
+              <ShieldAlert
+                aria-hidden="true"
+                className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white stroke-[2.5]"
+              />
             ) : aqi > 100 ? (
-              <AlertTriangle aria-hidden="true" className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white stroke-[2.5]" />
+              <AlertTriangle
+                aria-hidden="true"
+                className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white stroke-[2.5]"
+              />
             ) : (
-              <Check aria-hidden="true" className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white stroke-[3.5]" />
+              <Check
+                aria-hidden="true"
+                className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white stroke-[3.5]"
+              />
             )}
           </div>
 

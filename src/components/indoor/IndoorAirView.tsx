@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Check, Leaf, Wind } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { IndoorQuickTips } from './IndoorQuickTips';
+import { CADRCalculatorCard } from './CADRCalculatorCard';
 import { RoomGuidanceSection } from './RoomGuidanceSection';
 import {
   generateIndoorAirGuidance,
@@ -140,6 +141,9 @@ export const IndoorAirView: React.FC = () => {
 
       {/* Quick Tips */}
       <IndoorQuickTips tips={quickTips} />
+
+      {/* Room CADR & DIY Air Purifier Sizing Calculator */}
+      <CADRCalculatorCard />
 
       {/* Room-by-Room Practical Guidance */}
       <RoomGuidanceSection
